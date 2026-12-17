@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bangla Tech School | Learn Tech in Bangla</title>
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --surface: #141414;
+      --border: #262626;
+      --accent: #e5ff00;
+      --text: #ffffff;
+      --muted: #a3a3a3;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Header & Hero */
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 1.25rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: 0.5px;
+    }
+    .logo-badge {
+      background: #000;
+      border: 2px solid var(--accent);
+      color: #fff;
+      padding: 0.25rem 0.55rem;
+      border-radius: 8px;
+      font-weight: 900;
+    }
+    .logo-badge span { color: var(--accent); }
+    nav a {
+      color: var(--text);
+      margin-left: 1.5rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+    nav a:hover { color: var(--accent); text-decoration: none; }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+    }
+    .hero {
+      padding: 3rem 0 4rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .tag {
+      display: inline-block;
+      background: rgba(229, 255, 0, 0.12);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero p {
+      color: var(--muted);
+      max-width: 680px;
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+    }
+    .cta-group { display: flex; flex-wrap: wrap; gap: 1rem; }
+    .btn-primary {
+      background: var(--accent);
+      color: #000;
+      font-weight: 700;
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      transition: transform 0.15s ease;
+    }
+    .btn-primary:hover { transform: translateY(-2px); text-decoration: none; }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+    }
+    .btn-secondary:hover { border-color: var(--accent); text-decoration: none; }
+
+    /* Sections */
+    section { padding: 3.5rem 0; border-bottom: 1px solid var(--border); }
+    section:last-of-type { border-bottom: none; }
+    h2 {
+      font-size: 1.75rem;
+      margin-bottom: 0.5rem;
+    }
+    h2 span { color: var(--accent); }
+    .section-sub { color: var(--muted); margin-bottom: 2rem; }
+
+    /* About Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+    }
+    .card h3 { margin-bottom: 0.75rem; font-size: 1.2rem; }
+    .card p { color: var(--muted); font-size: 0.98rem; }
+
+    /* Projects Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease;
+    }
+    .project-card:hover { border-color: var(--accent); }
+    .pill {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.5rem;
+    }
+    .project-card h3 { font-size: 1.15rem; margin-bottom: 0.5rem; }
+    .project-card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 1.25rem; }
+    .project-links { display: flex; gap: 1rem; font-size: 0.9rem; font-weight: 600; }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2.5rem 2rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+    .socials { margin-bottom: 1rem; display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="logo-badge"><span>〈</span>ব<span>〉</span></div>
+      <div>Bangla Tech School</div>
+    </div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#repositories">Repos</a>
+      <a href="#connect">Connect</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <div class="hero">
+      <div class="tag">Learn Tech in Bangla 🇧🇩🇮🇳</div>
+      <h1>Build Real Projects in <span>Python, Networking & AI</span></h1>
+      <p>
+        Welcome to <strong>Bangla Tech School</strong> (<code>@BanglaTechSchool</code>) — a practical Bengali tech learning hub focused on hands-on coding, computer networking labs, artificial intelligence, and end-to-end project building.
+      </p>
+      <div class="cta-group">
+        <a class="btn-primary" href="https://www.youtube.com/@BanglaTechSchool" target="_blank">▶ Subscribe on YouTube</a>
+        <a class="btn-secondary" href="https://github.com/BanglaTechSchool" target="_blank">💻 Explore GitHub Org</a>
+      </div>
+    </div>
+
+    <!-- About Channel & Creator -->
+    <section id="about">
+      <h2>About <span>Us</span></h2>
+      <p class="section-sub">The mission behind Bangla Tech School and the creator building it.</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>📺 About Bangla Tech School</h3>
+          <p>
+            Bangla Tech School bridges the gap between theory and real-world engineering for Bengali speakers worldwide. Every tutorial focuses on building practical tools—from Python automation scripts and Cisco/Linux network labs to local LLMs and AI agents.
+          </p>
+        </div>
+        <div class="card">
+          <h3>👨‍💻 About the Creator</h3>
+          <p>
+            Hi, I am <strong>[Your Name]</strong>, a tech educator and builder passionate about Python, computer networking, and applied AI. I created this channel so beginners and students can learn complex technical concepts in clear, straightforward Bengali.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects Showcase -->
+    <section id="projects">
+      <h2>Featured <span>Projects</span></h2>
+      <p class="section-sub">Source code and video walkthroughs for projects built on the channel.</p>
+      <div class="grid-3">
+        
+        <div class="project-card">
+          <div>
+            <div class="pill">Python • Beginner</div>
+            <h3>Number Guessing Game</h3>
+            <p>A CLI game built with Python's <code>random</code> module, <code>while</code> loops, attempt tracking, and input validation.</p>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/BanglaTechSchool/python-bangla-course" target="_blank">Source Code →</a>
+            <a href="https://www.youtube.com/@BanglaTechSchool" target="_blank">Watch Video →</a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div>
+            <div class="pill">Networking • Python</div>
+            <h3>Local Wi-Fi Network Scanner</h3>
+            <p>Scan connected devices on your local network and inspect active IP and MAC addresses using Python.</p>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/BanglaTechSchool/networking-linux-labs" target="_blank">Source Code →</a>
+            <a href="https://www.youtube.com/@BanglaTechSchool" target="_blank">Watch Video →</a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div>
+            <div class="pill">AI • LLM</div>
+            <h3>Custom PDF AI Chatbot (RAG)</h3>
+            <p>Query your own documents using Python, embeddings, and local or cloud Large Language Models.</p>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/BanglaTechSchool/ai-llm-bangla" target="_blank">Source Code →</a>
+            <a href="https://www.youtube.com/@BanglaTechSchool" target="_blank">Watch Video →</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Topic Repositories -->
+    <section id="repositories">
+      <h2>Course <span>Repositories</span></h2>
+      <p class="section-sub">Organized codebases matching our YouTube playlists.</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>🐍 <a href="https://github.com/BanglaTechSchool/python-bangla-course" target="_blank">python-bangla-course</a></h3>
+          <p>Zero-to-Hero Python fundamentals, data structures, OOP, and beginner mini-games.</p>
+        </div>
+        <div class="card">
+          <h3>🌐 <a href="https://github.com/BanglaTechSchool/networking-linux-labs" target="_blank">networking-linux-labs</a></h3>
+          <p>Packet Tracer topologies, subnetting guides, Linux commands, and network automation scripts.</p>
+        </div>
+        <div class="card">
+          <h3>🤖 <a href="https://github.com/BanglaTechSchool/ai-llm-bangla" target="_blank">ai-llm-bangla</a></h3>
+          <p>Generative AI APIs, Ollama local LLMs, RAG pipelines, and autonomous Python agents.</p>
+        </div>
+        <div class="card">
+          <h3>🛠️ <a href="https://github.com/BanglaTechSchool/build-projects-bangla" target="_blank">build-projects-bangla</a></h3>
+          <p>Complete end-to-end applications combining Python, networking, and AI.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="connect">
+    <div class="socials">
+      <a href="https://www.youtube.com/@BanglaTechSchool" target="_blank">YouTube</a>
+      <a href="https://github.com/BanglaTechSchool" target="_blank">GitHub</a>
+      <a href="https://facebook.com/BanglaTechSchool" target="_blank">Facebook</a>
+      <a href="https://instagram.com/banglatechschool" target="_blank">Instagram</a>
+      <a href="https://x.com/BanglaTechSch" target="_blank">X (Twitter)</a>
+    </div>
+    <p>© 2026 Bangla Tech School (@BanglaTechSchool). All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
